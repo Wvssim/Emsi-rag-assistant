@@ -32,3 +32,6 @@
 # On ignore les autres png pour être sûr, sauf celle-là
 *.png
 !chat-bot-emsi.png
+
+# Image autorisée pour la démo GitHub Pages (docs/)
+!docs/preview.jpg
