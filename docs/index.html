@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Assistant EMSI — Démo</title>
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <header class="app-header">
+    <div class="app-header__title">
+      <span class="app-header__icon">🎓</span>
+      <div>
+        <h1>Assistant EMSI</h1>
+        <p class="app-header__subtitle">Démo — basée sur le projet <code>rag_streamlit/</code></p>
+      </div>
+    </div>
+  </header>
+
+  <div class="demo-badge">
+    <strong>Démo statique — réponses précalculées.</strong>
+    Le vrai projet utilise <strong>Groq + LangChain + ChromaDB</strong> (RAG) sur la brochure EMSI,
+    voir <code>rag_streamlit/</code> dans ce dépôt.
+  </div>
+
+  <main class="chat-shell">
+    <section class="chat-window" id="chat-window" aria-live="polite">
+      <div class="message message--assistant">
+        <div class="message__avatar">🤖</div>
+        <div class="message__bubble">
+          Bonjour ! Je suis une démo statique de l'assistant EMSI. Posez-moi une question sur
+          l'école ou sur le fonctionnement du vrai système RAG (Groq + LangChain + ChromaDB),
+          ou cliquez sur une suggestion ci-dessous.
+        </div>
+      </div>
+    </section>
+
+    <div class="suggestions" id="suggestions">
+      <button class="chip" data-q="Quelles filières propose l'EMSI ?">Quelles filières propose l'EMSI ?</button>
+      <button class="chip" data-q="Quelle est la durée des études à l'EMSI ?">Durée des études</button>
+      <button class="chip" data-q="Comment se déroule l'admission à l'EMSI ?">Admission &amp; concours</button>
+      <button class="chip" data-q="L'EMSI propose-t-elle des partenariats internationaux ?">Partenariats internationaux</button>
+      <button class="chip" data-q="Comment fonctionne le système RAG de ce projet ?">Comment fonctionne le RAG de ce projet ?</button>
+      <button class="chip" data-q="Quel LLM utilise le vrai chatbot ?">Quel LLM est utilisé ?</button>
+      <button class="chip" data-q="Comment lancer le vrai projet Streamlit en local ?">Lancer le projet en local</button>
+      <button class="chip" data-q="Pourquoi cette démo ne répond pas avec les vraies données de la brochure ?">Pourquoi des réponses précalculées ?</button>
+      <button class="chip" data-q="Où se trouve le code source du vrai chatbot RAG ?">Où est le code source ?</button>
+    </div>
+
+    <form class="chat-input" id="chat-form">
+      <input
+        type="text"
+        id="chat-input"
+        placeholder="Posez une question sur l'EMSI…"
+        autocomplete="off"
+        aria-label="Votre question"
+      />
+      <button type="submit" id="send-btn" aria-label="Envoyer">Envoyer</button>
+    </form>
+  </main>
+
+  <footer class="app-footer">
+    Projet source : <a href="https://github.com/Wvssim/Emsi-rag-assistant" target="_blank" rel="noopener">Wvssim/Emsi-rag-assistant</a>
+    — cette page est une démo statique indépendante de <code>rag_streamlit/</code> et de l'app Android <code>app/</code>.
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
